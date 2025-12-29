@@ -1,4 +1,10 @@
 // Global variables
+function goBack() {
+  window.history.back();
+}
+<script src="config.js"></script>
+
+
 let socket;
 let currentUser = null;
 let selectedUser = null;
@@ -56,7 +62,10 @@ function showDesktopNotification(senderName, message) {
 
 // Initialize Socket.io connection
 function initSocket() {
-    socket = io();
+    socket = io(SOCKET_URL, {
+  transports: ['websocket'],
+});
+
     
     // Connect user
     socket.emit('user-connected', currentUser.email);
@@ -129,7 +138,7 @@ function initSocket() {
 // Load all users
 async function loadUsers() {
     try {
-        const response = await fetch('/api/users');
+        const response = await fetch(`${API_BASE_URL}/api/users`);
         if (!response.ok) {
             throw new Error('Failed to fetch users');
         }
@@ -153,7 +162,7 @@ async function loadUsers() {
 // Load last message times for all users
 async function loadLastMessageTimes() {
     try {
-        const response = await fetch(`/api/last-message-times/${currentUser.email}`);
+        const response = await fetch(`${API_BASE_URL}/api/last-message-times/${currentUser.email}`);
         if (response.ok) {
             const data = await response.json();
             lastMessageTimes = data;
@@ -166,7 +175,7 @@ async function loadLastMessageTimes() {
 // Load unread message counts for all users
 async function loadUnreadCounts() {
     try {
-        const response = await fetch(`/api/unread-counts/${currentUser.email}`);
+        const response = await fetch(`${API_BASE_URL}/api/unread-counts/${currentUser.email}`);
         if (response.ok) {
             unreadMessages = await response.json();
             updateUsersList();
@@ -294,7 +303,7 @@ async function selectUser(user) {
 // Mark messages as read
 async function markMessagesAsRead(senderEmail) {
     try {
-        await fetch('/api/mark-read', {
+        await fetch(`${API_BASE_URL}/api/mark-read`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
@@ -312,7 +321,7 @@ async function markMessagesAsRead(senderEmail) {
 // Load messages between current user and selected user
 async function loadMessages() {
     try {
-        const response = await fetch(`/api/messages/${currentUser.email}/${selectedUser.email}`);
+        const response = await fetch(`${API_BASE_URL}/api/messages/${currentUser.email}/${selectedUser.email}`);
         if (!response.ok) {
             throw new Error('Failed to fetch messages');
         }
@@ -513,12 +522,7 @@ function updateUsersList() {
 }
 
 // Go back to home page
-function goBack() {
-    if (socket) {
-        socket.disconnect();
-    }
-    window.location.href = 'home.html';
-}
+
 
 // Escape HTML to prevent XSS
 function escapeHtml(text) {

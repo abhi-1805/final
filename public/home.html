@@ -224,7 +224,8 @@
             margin-top: 10px;
         }
     </style>
-    
+    <script src="config.js"></script>
+
 <script>
     document.addEventListener("DOMContentLoaded", function () {
         const boxes = document.querySelectorAll(".project-box");
@@ -281,7 +282,7 @@
             const user = JSON.parse(localStorage.getItem('user') || '{}');
             if (!user.email) return;
             
-            const response = await fetch(`/api/total-unread/${user.email}`);
+            const response = await fetch(`${API_BASE_URL}/api/total-unread/${user.email}`);
             if (response.ok) {
                 const data = await response.json();
                 updateMessageNotification(data.totalUnread);
@@ -390,7 +391,7 @@
         formData.append('userEmail', user.email);
 
         try {
-            const response = await fetch('/api/collaboration-posts', {
+            const response = await fetch('${API_BASE_URL}/api/collaboration-posts', {
                 method: 'POST',
                 body: formData
             });
@@ -429,7 +430,7 @@
         formData.append('userEmail', user.email);
 
         try {
-            const response = await fetch('/api/alumni-posts', {
+            const response = await fetch('${API_BASE_URL}/api/alumni-posts', {
                 method: 'POST',
                 body: formData
             });
@@ -451,7 +452,7 @@
     // Load collaboration posts
     async function loadCollaborationPosts() {
         try {
-            const response = await fetch('/api/collaboration-posts');
+            const response = await fetch('${API_BASE_URL}/api/collaboration-posts');
             if (response.ok) {
                 const posts = await response.json();
                 displayCollaborationPosts(posts);
@@ -467,7 +468,7 @@
             const currentUser = JSON.parse(localStorage.getItem('user') || '{}');
             const defaultMessage = `Hi! I am interested to collaborate with you on your project "${projectTitle}". Let's discuss further!`;
             
-            const response = await fetch('/api/send-message', {
+            const response = await fetch('${API_BASE_URL}/api/send-message', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
@@ -531,7 +532,7 @@
 
         const dynamicPosts = posts.map(post => `
             <div class="collab-box">
-                <img src="/uploads/${post.image}" alt="${post.title}">
+                <img src="${API_BASE_URL}/uploads/${post.image}" alt="${post.title}">
                 <div class="collab-content">
                     <p><strong>Title:</strong> ${post.title}</p>
                     <p><strong>Technologies:</strong> ${post.technologies}</p>
@@ -554,7 +555,7 @@
     // Load alumni posts
     async function loadAlumniPosts() {
         try {
-            const response = await fetch('/api/alumni-posts');
+            const response = await fetch('${API_BASE_URL}/api/alumni-posts');
             if (response.ok) {
                 const posts = await response.json();
                 displayAlumniPosts(posts);
@@ -595,7 +596,7 @@
 
         const dynamicPosts = posts.map(post => `
             <div class="alumni-box">
-                <img src="/uploads/${post.image}" alt="${post.title}" class="alumni-image">
+                <img src="${API_BASE_URL}/uploads/${post.image}" alt="${post.title}" class="alumni-image">
                 <div class="alumni-info">
                     <p><strong>Title:</strong> ${post.title}</p>
                     <p><strong>Developers:</strong> ${post.developers}</p>
@@ -613,7 +614,7 @@
         }
 
         try {
-            const response = await fetch(`/api/collaboration-posts/${postId}`, {
+            const response = await fetch(`${API_BASE_URL}/api/collaboration-posts/${postId}`, {
                 method: 'DELETE'
             });
 

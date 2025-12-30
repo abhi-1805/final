@@ -272,3 +272,136 @@ button:hover {
     z-index: -1; /* Keep it behind all other content */
     object-fit: cover; /* Ensure it scales properly */
 }
+
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+
+/* ---------- Tablets (≤1024px) ---------- */
+@media (max-width: 1024px) {
+    .heading {
+        font-size: 6vh;
+    }
+
+    #logo img {
+        width: 65px;
+        height: 65px;
+    }
+
+    #SignIn.box,
+    #signup.box {
+        width: 350px;
+    }
+
+    .inputBox {
+        width: 100%;
+    }
+}
+
+/* ---------- Mobile (≤768px) ---------- */
+@media (max-width: 768px) {
+
+    #navbar {
+        height: auto;
+        flex-direction: column;
+        padding: 10px 0;
+    }
+
+    .heading {
+        font-size: 5vh;
+        text-align: center;
+    }
+
+    #logo {
+        margin: 5px 0;
+    }
+
+    #logo img {
+        width: 55px;
+        height: 55px;
+    }
+
+    .center-container {
+        padding: 40px 15px;
+    }
+
+    #SignIn.box,
+    #signup.box {
+        width: 100%;
+        max-width: 360px;
+        border-radius: 30px 5px;
+    }
+
+    #SignIn.box {
+        height: auto;
+        min-height: 450px;
+    }
+
+    #signup.box {
+        height: auto;
+        min-height: 720px;
+    }
+
+    form {
+        padding: 25px 20px;
+    }
+
+    h2 {
+        font-size: 28px;
+    }
+
+    .inputBox {
+        width: 100%;
+        margin-top: 30px;
+    }
+
+    input[type="submit"] {
+        font-size: 18px;
+        padding: 8px;
+    }
+
+    .links {
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+    }
+}
+
+/* ---------- Small Mobile (≤480px) ---------- */
+@media (max-width: 480px) {
+
+    .heading {
+        font-size: 4vh;
+    }
+
+    h2 {
+        font-size: 24px;
+    }
+
+    .inputBox input {
+        font-size: 0.95em;
+    }
+
+    .inputBox label {
+        font-size: 0.9em;
+    }
+
+    input[type="submit"] {
+        font-size: 16px;
+    }
+
+    .links a,
+    button {
+        font-size: 0.95rem;
+    }
+}
+
+/* ---------- Background Video Fix for Mobile ---------- */
+@media (max-width: 768px) {
+    .background-clip {
+        object-fit: cover;
+        height: 100vh;
+        width: 100vw;
+    }
+}

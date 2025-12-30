@@ -487,3 +487,175 @@ footer{
 .foot{
     text-align: center;
 }   
+
+/* ===============================
+   RESPONSIVE FIXES – HOME PAGE
+================================ */
+
+/* ---------- Large Tablets (≤1024px) ---------- */
+@media (max-width: 1024px) {
+
+    .heading {
+        font-size: 5vh;
+    }
+
+    .welcome-title {
+        font-size: 3rem;
+    }
+
+    .project-boxes {
+        gap: 25px;
+    }
+
+    .team-form {
+        width: 90%;
+        max-width: 380px;
+    }
+}
+
+/* ---------- Tablets & Mobiles (≤768px) ---------- */
+@media (max-width: 768px) {
+
+    /* Navbar */
+    #navbar {
+        height: auto;
+        flex-direction: column;
+        padding: 10px 15px;
+        gap: 10px;
+    }
+
+    .nav-left {
+        justify-content: center;
+    }
+
+    .heading {
+        font-size: 4vh;
+        text-align: center;
+    }
+
+    .nav-right {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .nav-btn {
+        font-size: 15px;
+        padding: 8px 12px;
+    }
+
+    /* Welcome Section */
+    .welcome-container {
+        padding: 160px 15px 60px;
+        min-height: auto;
+    }
+
+    .welcome-title {
+        font-size: 2.4rem;
+        letter-spacing: 2px;
+    }
+
+    .welcome-description {
+        font-size: 1rem;
+        padding: 20px;
+    }
+
+    /* Project Boxes */
+    .project-boxes {
+        flex-direction: column;
+        gap: 30px;
+        padding: 40px 15px;
+    }
+
+    .project-box {
+        width: 100%;
+        max-width: 350px;
+        margin: auto;
+        transform: none !important; /* Disable animation translate on mobile */
+    }
+
+    /* Collaboration Section */
+    .collab-title,
+    .team-title,
+    .alumni-title {
+        font-size: 2rem;
+    }
+
+    .collab-description,
+    .team-description {
+        font-size: 1rem;
+        padding: 0 15px;
+    }
+
+    /* Team Form */
+    .team-form {
+        width: 100%;
+        max-width: 360px;
+        padding: 25px;
+    }
+
+    /* Alumni Section */
+    .alumni-image {
+        height: 200px;
+    }
+
+    .upload-text {
+        font-size: 1.2rem;
+    }
+}
+
+/* ---------- Small Mobiles (≤480px) ---------- */
+@media (max-width: 480px) {
+
+    .heading {
+        font-size: 3.5vh;
+    }
+
+    .welcome-title {
+        font-size: 2rem;
+    }
+
+    .welcome-description {
+        font-size: 0.95rem;
+        line-height: 1.6;
+    }
+
+    .project-box h2 {
+        font-size: 1.3rem;
+    }
+
+    .project-box p {
+        font-size: 0.95rem;
+    }
+
+    .custom-button {
+        font-size: 0.9rem;
+        padding: 8px 12px;
+    }
+
+    .collab-box,
+    .alumni-box {
+        width: 100%;
+        max-width: 320px;
+        margin: auto;
+    }
+
+    footer {
+        padding: 12px;
+        font-size: 0.9rem;
+    }
+}
+
+/* ---------- Disable Horizontal Scroll ---------- */
+body {
+    overflow-x: hidden;
+}
+
+/* ---------- Background Video Mobile Fix ---------- */
+@media (max-width: 768px) {
+    .background-clip {
+        object-fit: cover;
+        height: 100vh;
+        width: 100vw;
+    }
+}

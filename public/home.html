@@ -391,7 +391,7 @@
         formData.append('userEmail', user.email);
 
         try {
-            const response = await fetch('${API_BASE_URL}/api/collaboration-posts', {
+            const response = await fetch(`${API_BASE_URL}/api/collaboration-posts`, {
                 method: 'POST',
                 body: formData
             });
@@ -430,7 +430,7 @@
         formData.append('userEmail', user.email);
 
         try {
-            const response = await fetch('${API_BASE_URL}/api/alumni-posts', {
+            const response = await fetch(`${API_BASE_URL}/api/alumni-posts`, {
                 method: 'POST',
                 body: formData
             });
@@ -452,7 +452,7 @@
     // Load collaboration posts
     async function loadCollaborationPosts() {
         try {
-            const response = await fetch('${API_BASE_URL}/api/collaboration-posts');
+            const response = await fetch(`${API_BASE_URL}/api/collaboration-posts`);
             if (response.ok) {
                 const posts = await response.json();
                 displayCollaborationPosts(posts);
@@ -468,7 +468,7 @@
             const currentUser = JSON.parse(localStorage.getItem('user') || '{}');
             const defaultMessage = `Hi! I am interested to collaborate with you on your project "${projectTitle}". Let's discuss further!`;
             
-            const response = await fetch('${API_BASE_URL}/api/send-message', {
+            const response = await fetch(`${API_BASE_URL}/api/send-message`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
@@ -497,38 +497,7 @@
         const currentUser = JSON.parse(localStorage.getItem('user') || '{}');
 
         // Keep existing static posts and add new ones
-        const staticPosts = `
-            <div class="collab-box">
-                <img src="webdevelopment.jpg" alt="Web Development">
-                <div class="collab-content">
-                    <p><strong>Title:</strong> Web Development</p>
-                    <p><strong>Technologies:</strong> HTML, CSS, JS</p>
-                    <p><strong>Description:</strong> Who are good at frontend can join our team</p>
-                    <p><strong>Vacancies:</strong> 2</p>
-                    <button class="collab-btn" onclick="sendCollaborationMessage('jonsnow@gmail.com', 'Web Development')">Collaborate</button>
-                </div>
-            </div>
-            <div class="collab-box">
-                <img src="circuit.jpg" alt="Circuit design">
-                <div class="collab-content">
-                    <p><strong>Title:</strong> Circuit Design</p>
-                    <p><strong>Technologies:</strong> MATLab, CAD, VLSI</p>
-                    <p><strong>Description:</strong> Looking for Embedded programmers to work on circuit design projects</p>
-                    <p><strong>Vacancies:</strong> 3</p>
-                    <button class="collab-btn" onclick="sendCollaborationMessage('jonsnow@gmail.com', 'Circuit Design')">Collaborate</button>
-                </div>
-            </div>
-            <div class="collab-box">
-                <img src="appdevelopment .jpg" alt="App Development">
-                <div class="collab-content">
-                    <p><strong>Title:</strong> App Development</p>
-                    <p><strong>Technologies:</strong> Flutter, Dart, Firebase</p>
-                    <p><strong>Description:</strong> Need developers for cross-platform app building</p>
-                    <p><strong>Vacancies:</strong> 4</p>
-                    <button class="collab-btn" onclick="sendCollaborationMessage('jonsnow@gmail.com', 'App Development')">Collaborate</button>
-                </div>
-            </div>
-        `;
+        
 
         const dynamicPosts = posts.map(post => `
             <div class="collab-box">
@@ -549,13 +518,14 @@
             </div>
         `).join('');
 
-        container.innerHTML = staticPosts + dynamicPosts;
+        container.insertAdjacentHTML("beforeend", dynamicPosts);
+
     }
 
     // Load alumni posts
     async function loadAlumniPosts() {
         try {
-            const response = await fetch('${API_BASE_URL}/api/alumni-posts');
+            const response = await fetch(`${API_BASE_URL}/api/alumni-posts`);
             if (response.ok) {
                 const posts = await response.json();
                 displayAlumniPosts(posts);
@@ -570,29 +540,7 @@
         const container = document.querySelector('.alumni-container');
 
         // Keep existing static posts and add new ones
-        const staticPosts = `
-            <div class="alumni-box">
-                <img src="project-2.png" alt="Project 1" class="alumni-image">
-                <div class="alumni-info">
-                    <p><strong>Title:</strong> Restaurant website</p>
-                    <p><strong>Developers:</strong> Rishi, Abhi</p>
-                </div>
-            </div>
-            <div class="alumni-box">
-                <img src="drone.jpg" alt="Project 2" class="alumni-image">
-                <div class="alumni-info">
-                    <p><strong>Title:</strong> Drone</p>
-                    <p><strong>Developers:</strong> Krishna, Sai</p>
-                </div>
-            </div>
-            <div class="alumni-box">
-                <img src="gym.PNG" alt="Project 3" class="alumni-image">
-                <div class="alumni-info">
-                    <p><strong>Title:</strong> Gym Site</p>
-                    <p><strong>Developers:</strong> Karthik, Eshwar</p>
-                </div>
-            </div>
-        `;
+        
 
         const dynamicPosts = posts.map(post => `
             <div class="alumni-box">
@@ -604,7 +552,8 @@
             </div>
         `).join('');
 
-        container.innerHTML = staticPosts + dynamicPosts;
+        container.insertAdjacentHTML("beforeend", dynamicPosts);
+
     }
 
     // Delete collaboration post function
@@ -698,9 +647,50 @@
             Discover projects that match your interests and apply your skills to real-world projects.
         </p>
     
-        <div class="collab-container">
-            <!-- Dynamic content will be loaded here -->
+        <div class="collab-container" id="collabContainer">
+            <!-- STATIC POST 1 -->
+            <div class="collab-box">
+                <img src="webdevelopment.jpg" alt="Web Development">
+                <div class="collab-content">
+                    <p><strong>Title:</strong> Web Development</p>
+                    <p><strong>Technologies:</strong> HTML, CSS, JS</p>
+                    <p><strong>Description:</strong> Who are good at frontend can join our team</p>
+                    <p><strong>Vacancies:</strong> 2</p>
+                    <button class="collab-btn" onclick="sendCollaborationMessage('jonsnow@gmail.com','Web Development')">
+                        Collaborate
+                    </button>
+                </div>
+            </div>
+
+            <!-- STATIC POST 2 -->
+            <div class="collab-box">
+                <img src="circuit.jpg" alt="Circuit design">
+                <div class="collab-content">
+                    <p><strong>Title:</strong> Circuit Design</p>
+                    <p><strong>Technologies:</strong> MATLab, CAD, VLSI</p>
+                    <p><strong>Description:</strong> Looking for Embedded programmers</p>
+                    <p><strong>Vacancies:</strong> 3</p>
+                    <button class="collab-btn" onclick="sendCollaborationMessage('jonsnow@gmail.com','Circuit Design')">
+                        Collaborate
+                    </button>
+                </div>
+            </div>
+
+            <!-- STATIC POST 3 -->
+            <div class="collab-box">
+                <img src="appdevelopment .jpg" alt="App Development">
+                <div class="collab-content">
+                    <p><strong>Title:</strong> App Development</p>
+                    <p><strong>Technologies:</strong> Flutter, Dart, Firebase</p>
+                    <p><strong>Description:</strong> Need developers for cross-platform app</p>
+                    <p><strong>Vacancies:</strong> 4</p>
+                    <button class="collab-btn" onclick="sendCollaborationMessage('jonsnow@gmail.com','App Development')">
+                        Collaborate
+                    </button>
+                </div>
+            </div>
         </div>
+
     </section>
 
     <section class="team-section" id="team">
@@ -740,10 +730,30 @@
     <section class="alumni-section">
         <h2 class="alumni-title">Our Alumni Projects</h2>
     
-        <div class="alumni-container">
-            <!-- Dynamic content will be loaded here -->
+        
+    <div class="alumni-container" id="alumniContainer">
+        <div class="alumni-box">
+        <img src="project-2.png" alt="Project 1" class="alumni-image">
+        <div class="alumni-info">
+            <p><strong>Title:</strong> Restaurant website</p>
+            <p><strong>Developers:</strong> Rishi, Abhi</p>
         </div>
-    
+        </div>
+        <div class="alumni-box">
+        <img src="drone.jpg" alt="Project 2" class="alumni-image">
+        <div class="alumni-info">
+            <p><strong>Title:</strong> Drone</p>
+            <p><strong>Developers:</strong> Krishna, Sai</p>
+        </div>
+        </div>
+        <div class="alumni-box">
+        <img src="gym.PNG" alt="Project 3" class="alumni-image">
+        <div class="alumni-info">
+            <p><strong>Title:</strong> Gym Site</p>
+            <p><strong>Developers:</strong> Karthik, Eshwar</p>
+        </div>
+        </div>
+    </div>
         <!-- Upload Section -->
         <div class="upload-container">
             <p class="upload-text">Display your projects here</p>

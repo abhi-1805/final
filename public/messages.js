@@ -1,7 +1,4 @@
 // Global variables
-function goBack() {
-  window.history.back();
-}
 <script src="config.js"></script>
 
 
